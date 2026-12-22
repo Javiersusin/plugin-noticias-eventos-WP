@@ -1,0 +1,26 @@
+# No copiar al interior de la imagen de construcción
+node_modules
+dist
+coverage
+.git
+.gitignore
+
+# Entornos: los secretos nunca entran en la imagen (se inyectan en runtime)
+.env
+.env.*
+!.env.example
+
+# Generado por docker/setup.ps1 (stack de Supabase autoalojado)
+docker/supabase
+
+# Pruebas y documentación (no hacen falta para compilar)
+tests
+docs
+*.md
+
+# Artefactos y utilidades varias
+fago-bridge.zip
+supabase/.temp
+supabase/.branches
+cache
+*.log

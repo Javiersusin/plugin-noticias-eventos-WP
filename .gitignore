@@ -1,0 +1,56 @@
+# Dependencias y build
+node_modules/
+dist/
+build/
+coverage/
+.cache/
+
+# Entornos y secretos: nunca se suben. Solo .env.example se versiona.
+.env*
+!.env.example
+
+# Vite / TypeScript
+.vite/
+vite.config.*.timestamp-*
+*.tsbuildinfo
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*-debug.log*
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# Herramientas de agentes/IA: no forman parte del proyecto
+AGENTS.md
+CLAUDE.md
+.agents/
+.opencode/
+.claude/
+.cursor/
+.windsurf/
+.copilot/
+.mcp.json
+skills-lock.json
+.claude-replay.*
+.github/modernize/
+
+# Temporales
+.tmp-*
+
+# Supabase CLI (estado local, no se versiona)
+supabase/.temp/
+supabase/.branches/
+
+# Stack autoalojado descargado por docker/setup.ps1 (versionado arriba)
+docker/supabase/

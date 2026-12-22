@@ -1,0 +1,42 @@
+project_id = "fago-content-manager"
+
+# Puertos propios para no chocar con otros proyectos locales de Supabase.
+# El cliente de pruebas apunta a http://127.0.0.1:54421
+[api]
+port = 54421
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54422
+shadow_port = 54420
+
+[studio]
+port = 54423
+
+[inbucket]
+port = 54424
+
+[storage]
+file_size_limit = "50MiB"
+
+[auth]
+site_url = "http://localhost:3000"
+enable_signup = true
+
+[auth.email]
+enable_confirmations = false
+
+[analytics]
+enabled = false
+
+[functions.publish-to-wordpress]
+verify_jwt = true
+
+# Secretos (set con `supabase secrets set WP_URL=... WP_USERNAME=... WP_APP_PASSWORD=...`)
+# WP_URL=https://la-web-del-pueblo.es
+# WP_USERNAME=
+# WP_APP_PASSWORD=
+# Categorías de noticias (opcional, JSON Nombre:id):
+# NEWS_CATEGORY_IDS={"Actualidad":2,"Cultura":3,"Deportes":4}

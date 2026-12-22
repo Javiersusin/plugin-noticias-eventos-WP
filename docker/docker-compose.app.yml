@@ -1,0 +1,76 @@
+# Servicios AÑADIDOS al stack oficial de Supabase autoalojado.
+#
+# Se usa junto a docker/supabase/docker-compose.yml (que descarga setup.ps1):
+#
+#   docker compose -f supabase/docker-compose.yml -f docker-compose.app.yml up -d
+#
+# (más cómodo: ejecuta up.ps1 / up.sh desde esta carpeta)
+
+services:
+  # ─── Web del gestor (React + nginx) ────────────────────────────────────────
+  # La configuración del municipio se inyecta en runtime (docker-entrypoint.sh),
+  # por lo que la misma imagen sirve para cualquier ayuntamiento.
+  web:
+    build:
+      # Relativo al directorio del primer compose (docker/supabase/): la raíz
+      # del repositorio, donde está el Dockerfile.
+      context: ../..
+      dockerfile: Dockerfile
+    container_name: gestor-web
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    environment:
+      # Lo que el NAVEGADOR usa para hablar con Supabase
+      VITE_SUPABASE_URL: "${SUPABASE_PUBLIC_URL:-http://localhost:8000}"
+      VITE_SUPABASE_ANON_KEY: "${ANON_KEY:-}"
+      # Web municipal (donde está instalado el plugin de publicación)
+      VITE_WORDPRESS_URL: "${WORDPRESS_PUBLIC_URL:-http://localhost:8081}"
+      # Marca del municipio
+      VITE_SITE_NAME: "${SITE_NAME:-Ayuntamiento de Fago}"
+      VITE_SITE_SHORT_NAME: "${SITE_SHORT_NAME:-Fago}"
+      VITE_SITE_LOCATION: "${SITE_LOCATION:-Fago, Aragón}"
+      VITE_SITE_TAGLINE: "${SITE_TAGLINE:-Plataforma de gestión de contenidos}"
+      VITE_SITE_FOOTER: "${SITE_FOOTER:-Ayuntamiento de Fago}"
+      VITE_SITE_EMAIL: "${SITE_EMAIL:-admin@fago.es}"
+      VITE_LOGIN_IMAGE_URL: "${LOGIN_IMAGE_URL:-}"
+      VITE_LOGIN_IMAGE_ALT: "${LOGIN_IMAGE_ALT:-}"
+      VITE_NEWS_CATEGORIES: "${NEWS_CATEGORIES:-Actualidad:2,Cultura:3,Deportes:4}"
+
+  # ─── WordPress de pruebas (opcional) ───────────────────────────────────────
+  # Se arranca con el perfil "wordpress":  .\up.ps1 -WithWordPress
+  # En producción, la web del pueblo puede estar en su hosting normal: solo
+  # hay que instalarle el plugin (docs/GUIA-03-PLUGIN-WORDPRESS.md).
+  wp-db:
+    profiles: ["wordpress"]
+    image: mariadb:11.4
+    container_name: gestor-wp-db
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: "${WORDPRESS_DB_PASSWORD:-change-me-wordpress-db}"
+      MARIADB_ROOT_PASSWORD: "${WORDPRESS_DB_ROOT_PASSWORD:-change-me-wordpress-root}"
+    volumes:
+      - wp-db:/var/lib/mysql
+
+  wordpress:
+    profiles: ["wordpress"]
+    image: wordpress:6-apache
+    container_name: gestor-wordpress
+    restart: unless-stopped
+    ports:
+      - "${WORDPRESS_PORT:-8081}:80"
+    environment:
+      WORDPRESS_DB_HOST: wp-db
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: "${WORDPRESS_DB_PASSWORD:-change-me-wordpress-db}"
+      WORDPRESS_DB_NAME: wordpress
+    volumes:
+      - wp-content:/var/www/html/wp-content
+    depends_on:
+      - wp-db
+
+volumes:
+  wp-db:
+  wp-content:

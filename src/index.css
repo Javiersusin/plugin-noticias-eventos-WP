@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap');
+@import 'tailwindcss';
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --radius-DEFAULT: var(--radius);
+}
+
+:root {
+  --background: #F5F1E8;
+  --foreground: #1A2318;
+  --card: #FDFAF3;
+  --card-foreground: #1A2318;
+  --primary: #2B5239;
+  --primary-foreground: #F5F1E8;
+  --secondary: #E8E2D4;
+  --secondary-foreground: #2B3D2E;
+  --muted: #EDE8DC;
+  --muted-foreground: #6B7560;
+  --accent: #B8722A;
+  --accent-foreground: #FDFAF3;
+  --border: rgba(43, 82, 57, 0.15);
+  --ring: #2B5239;
+  --radius: 6px;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+.dark {
+  --background: #111A14;
+  --foreground: #E8E4D8;
+  --card: #192019;
+  --card-foreground: #E8E4D8;
+  --primary: #4A8C63;
+  --primary-foreground: #0D1610;
+  --secondary: #1E2B1F;
+  --secondary-foreground: #C8C4B6;
+  --muted: #1A2318;
+  --muted-foreground: #8A9480;
+  --accent: #C88040;
+  --accent-foreground: #0D1610;
+  --border: rgba(74, 140, 99, 0.2);
+  --ring: #4A8C63;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-body);
+  background-color: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+  border-radius: 3px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Rich text editor placeholder */
+[contenteditable]:empty:before {
+  content: attr(data-placeholder);
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+
+/* Dialogo de confirmación: centrado con backdrop oscuro */
+dialog.confirm-dialog {
+  border: none;
+  border-radius: 10px;
+  padding: 0;
+  margin: auto;
+  max-width: min(420px, 92vw);
+  background-color: var(--card);
+  color: var(--card-foreground);
+  font-family: var(--font-body);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+}
+
+dialog.confirm-dialog::backdrop {
+  background: rgba(10, 16, 12, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+dialog.confirm-dialog[open] {
+  animation: confirm-dialog-in 0.18s ease-out;
+}
+
+@keyframes confirm-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.confirm-dialog[open] {
+    animation: none;
+  }
+}
