@@ -33,7 +33,7 @@ docker --version
 ## Paso 2 — Descargar el proyecto y prepararlo
 
 ```bash
-git clone <url-del-repositorio> gestor-municipal
+git clone -b openresource https://github.com/Javiersusin/plugin-noticias-eventos-WP.git gestor-municipal
 cd gestor-municipal
 ```
 

@@ -48,7 +48,7 @@ Abre la terminal en la carpeta donde quieras trabajar (por ejemplo el
 Escritorio) y ejecuta:
 
 ```bash
-git clone <url-del-repositorio> gestor-municipal
+git clone -b openresource https://github.com/Javiersusin/plugin-noticias-eventos-WP.git gestor-municipal
 cd gestor-municipal
 ```
 

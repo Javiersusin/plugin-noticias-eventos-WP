@@ -92,20 +92,31 @@ pnpm build                   # la web queda en dist/
 ```powershell
 # 1. Instalar Docker Desktop (https://www.docker.com/products/docker-desktop/)
 
-# 2. Descargar el stack oficial de Supabase y crear la configuración
-cd docker
+# 2. Clonar la rama con el código actual
+git clone -b openresource https://github.com/Javiersusin/plugin-noticias-eventos-WP.git gestor-municipal
+cd gestor-municipal\docker
+Set-ExecutionPolicy -Scope Process Bypass   # solo si Windows bloquea los scripts
+
+# 3. Descargar el stack oficial de Supabase y crear la configuración
 .\setup.ps1                  # Linux/Mac: sh setup.sh
 
-# 3. Editar docker\supabase\.env (contraseñas + nombre del pueblo)
+# 4. Editar docker\supabase\.env (contraseñas + nombre del pueblo)
 
-# 4. Arrancar todo (Supabase + web)
+# 5. Arrancar todo (Supabase + web)
 .\up.ps1                     # Linux/Mac: sh up.sh
 
-# 5. Crear la base de datos y el primer usuario
+# 6. Crear la base de datos y el primer usuario
 .\apply-migrations.ps1
 .\create-admin.ps1 -Email admin@tupueblo.es -Password TuClave1234
 
-# 6. Abrir http://localhost:8080
+# 7. Abrir http://localhost:8080
+
+# 8. Opcional: WordPress de pruebas (http://localhost:8081)
+.\up.ps1 -WithWordPress
+
+# 9. Parar / parar y borrar datos
+.\down.ps1
+.\down.ps1 -Purge
 ```
 
 Detalle completo en [docs/GUIA-02-DOCKER.md](docs/GUIA-02-DOCKER.md).
